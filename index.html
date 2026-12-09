@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Роль 3D-графіки в розвитку комп’ютерних наук</title>
+<meta name="claude:search" content="Освітній сайт українською про роль 3D-графіки в комп’ютерних науках. Містить інтерактивний дротяний чайник Юти, історичні моделі (полігональна рука, Гуро), хронологію та відео англійською. Темна червоно-чорна та світла оранжево-молочна теми.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#0a0405;--bg2:#1a0709;--ink:#f6e3e0;--mut:#b99a98;--ac:#ff2d2d;--ac2:#ff7a5c;--card:rgba(30,8,10,.72);--line:rgba(255,45,45,.35);--grid:rgba(255,45,45,.28);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#fff3de;--bg2:#ffe3bd;--ink:#2e1a0c;--mut:#7d5b3f;--ac:#f26a0f;--ac2:#ff9e3d;--card:rgba(255,248,235,.8);--line:rgba(242,106,15,.45);--grid:rgba(242,106,15,.3);color-scheme:light}}
+:root[data-theme="light"]{--bg:#fff3de;--bg2:#ffe3bd;--ink:#2e1a0c;--mut:#7d5b3f;--ac:#f26a0f;--ac2:#ff9e3d;--card:rgba(255,248,235,.8);--line:rgba(242,106,15,.45);--grid:rgba(242,106,15,.3);color-scheme:light}
+:root[data-theme="dark"]{--bg:#0a0405;--bg2:#1a0709;--ink:#f6e3e0;--mut:#b99a98;--ac:#ff2d2d;--ac2:#ff7a5c;--card:rgba(30,8,10,.72);--line:rgba(255,45,45,.35);--grid:rgba(255,45,45,.28);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+/* фон: перспективна сітка-підлога + сяйво */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,var(--bg2),var(--bg) 70%)}
+.bg::before{content:"";position:absolute;left:-50%;right:-50%;bottom:-10%;height:70%;background-image:linear-gradient(var(--grid) 2px,transparent 2px),linear-gradient(90deg,var(--grid) 2px,transparent 2px);background-size:60px 60px;transform:perspective(420px) rotateX(62deg);transform-origin:50% 100%;animation:fl 2.4s linear infinite;-webkit-mask-image:linear-gradient(transparent,#000 45%);mask-image:linear-gradient(transparent,#000 45%)}
+.bg::after{content:"";position:absolute;left:50%;top:18%;width:60vmin;height:60vmin;margin-left:-30vmin;border-radius:50%;background:radial-gradient(circle,var(--ac) 0,transparent 65%);opacity:.18;filter:blur(20px);animation:pl 6s ease-in-out infinite}
+@keyframes fl{to{background-position:0 60px}}@keyframes pl{50%{transform:scale(1.2);opacity:.3}}
+header.top{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:10px 16px}
+header.top b{letter-spacing:.2em;font-size:12px;color:var(--ac)}
+button{font:inherit;cursor:pointer;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;backdrop-filter:blur(8px)}
+button:hover,button.on{border-color:var(--ac);color:var(--ac)}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:64px 16px 24px}
+canvas#t{width:min(92vw,560px);height:min(62vw,380px);display:block}
+h1{margin:0;font-size:clamp(40px,11vw,104px);line-height:.95;font-weight:900;letter-spacing:-.02em;position:relative;background:linear-gradient(100deg,var(--ac),var(--ac2),var(--ink),var(--ac));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 5s linear infinite}
+h1::before,h1::after{content:attr(data-t);position:absolute;left:0;right:0;top:0;-webkit-text-fill-color:var(--ac);opacity:.7;clip-path:inset(0 0 100% 0);animation:gl 4s infinite steps(1)}
+h1::after{-webkit-text-fill-color:var(--ac2);animation-delay:.15s}
+@keyframes sh{to{background-position:300% 0}}
+@keyframes gl{0%,88%{clip-path:inset(0 0 100% 0);transform:none}90%{clip-path:inset(20% 0 55% 0);transform:translateX(-6px)}93%{clip-path:inset(60% 0 15% 0);transform:translateX(6px)}96%{clip-path:inset(40% 0 40% 0);transform:translateX(-3px)}100%{clip-path:inset(0 0 100% 0)}}
+.sub{max-width:640px;color:var(--mut);margin:14px 0 12px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+section{max-width:1000px;margin:0 auto;padding:56px 16px}
+h2{font-size:clamp(26px,5vw,40px);margin:0 0 6px}h2 span{color:var(--ac)}
+.lead{color:var(--mut);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;backdrop-filter:blur(8px);opacity:0;transform:translateY(24px);transition:.6s}
+.card.in{opacity:1;transform:none}.card:hover{border-color:var(--ac);box-shadow:0 0 24px -6px var(--ac)}
+.card em{font-style:normal;color:var(--ac);font-weight:800;font-size:13px;letter-spacing:.12em}
+.card h3{margin:4px 0 6px;font-size:18px}.card p{margin:0;font-size:14.5px;color:var(--mut)}
+.card svg{width:100%;height:190px;display:block;margin-bottom:8px}
+.s{fill:none;stroke:var(--ac);stroke-width:1.2;stroke-linejoin:round}
+.f{fill:var(--ac);fill-opacity:.12}
+.vid{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 40px -10px var(--ac)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line)}.tl li{position:relative;margin:0 0 16px;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(8px)}.tl li::before{content:"";position:absolute;left:-30px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--ac);box-shadow:0 0 12px var(--ac)}.tl b{color:var(--ac);margin-right:8px}.tl span{color:var(--mut);font-size:14.5px}
+#bgm{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.bg::before{display:none}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:16px;text-align:left;max-width:1240px;margin:0 auto;padding:76px 20px 28px}
+.hl{padding:6px}
+h1{font-size:clamp(38px,6vw,76px)}
+canvas#t{width:100%;height:auto;aspect-ratio:1;max-height:86vh;cursor:grab}
+.ctl{justify-content:flex-start}
+.au{margin:0 0 14px;padding:8px 14px;display:inline-block;border-left:3px solid var(--ac);background:var(--card);border-radius:0 10px 10px 0;font-size:14.5px}.au b{color:var(--ac)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:stretch}
+.cvm{width:100%;height:240px;display:block;cursor:grab}
+.card svg.ill{height:110px;margin-bottom:10px}
+.row{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center;margin-bottom:14px}.row h3{margin:0 0 6px}
+.vl{display:flex;align-items:center;gap:16px;color:var(--ink);text-decoration:none;font-size:18px}.vl small{color:var(--mut)}
+.pl{flex:none;width:58px;height:58px;border-radius:50%;background:var(--ac);color:var(--bg);display:grid;place-items:center;font-size:22px;box-shadow:0 0 26px var(--ac);animation:pu 2s infinite}
+@keyframes pu{50%{box-shadow:0 0 4px var(--ac)}}
+@media(max-width:820px){.hero{grid-template-columns:1fr}canvas#t{max-width:440px;margin:0 auto}.two,.row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+.vl{margin-bottom:14px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(220px,1fr) 1.3fr;gap:6px 24px;align-items:center}
+.wide canvas{grid-row:1/6;height:300px}.wide button{justify-self:start}.wide p{font-size:15px}
+@media(max-width:820px){.g2{grid-template-columns:1fr}.wide{grid-template-columns:1fr}.wide canvas{grid-row:auto}}
+a{color:var(--ac)}footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 16px 50px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg"></div><canvas id="bgm"></canvas>
+<header class="top"><b>3D//CS</b><button id="th" aria-label="Тема">☾ / ☀</button></header>
+
+<div class="hero">
+  <div class="hl">
+  <h1 data-t="3D-ГРАФІКА">3D-ГРАФІКА</h1>
+  <p class="sub">Роль 3D-графіки у розвитку комп’ютерних наук: від дротяної руки 1972 року до GPU та штучного інтелекту.</p>
+  <p class="au">Автор: <b>Вікторія Іващук</b> · група 3КН-26б</p>
+  <div class="ctl"><button id="bv" class="on">Вершини</button><button id="bd">Трикутники</button><button id="bs" class="on">Обертання</button></div>
+  <p class="sub" style="font-size:13px">Чайник Юти — сітка з чотирикутників (квадів). Тягніть пальцем, щоб повернути.</p>
+  </div>
+  <canvas id="t"></canvas>
+</div>
+
+<section class="intro">
+  <h2>Вступ до <span>теми</span></h2>
+  <div class="two">
+    <div class="card">
+      <p style="font-size:16px">3D-графіка — розділ комп’ютерної графіки, що працює з об’єктами в тривимірному просторі: їх моделюють, освітлюють, анімують і перетворюють на двовимірне зображення на екрані. Основою зазвичай слугує полігональна сітка — набір вершин, ребер і граней. Її топологію видно на чайнику та кораблику.</p>
+      <p style="font-size:16px;margin-top:10px">3DBenchy — популярна тестова модель кораблика для 3D-друку (2015 р.): на ній перевіряють, чи точно принтер відтворює нависання, отвори й дрібні деталі. Як чайник Юти став еталоном для рендерингу, так Benchy — еталон для друку. Праворуч — 3D-модель кораблика за зразком Benchy: покрутіть її мишею чи пальцем, щоб побачити полігональну сітку.</p>
+      <p style="font-size:16px;margin-top:10px">Далі розглянемо, як 3D-графіка стала рушієм розвитку обчислювальної техніки, алгоритмів та інтерфейсів.</p>
+    </div>
+    <div class="card"><canvas id="bt" class="cvm" style="height:auto;aspect-ratio:5/4"></canvas></div>
+  </div>
+</section>
+
+<section>
+  <h2>Ключові <span>теми</span></h2>
+  <div id="rows"></div>
+</section>
+
+<section>
+  <h2>Відео <span>(English)</span></h2>
+  <p class="lead">Відео англійською мовою за темою роботи.</p>
+  <a class="card vl" href="https://youtu.be/KILGR41vIeE?si=3b5Wre8CGPTvtDXA" target="_blank" rel="noopener"><span class="pl">▶</span><span><b>Дивитися на YouTube</b><br><small>youtu.be/KILGR41vIeE · English</small></span></a>
+</section>
+
+<section>
+  <h2>Хронологія <span>розвитку</span></h2>
+  <p class="lead">Від першого інтерактивного малюнка до нейронного рендерингу.</p>
+  <ul class="tl">
+    <li><b>1963</b>Sketchpad <span>— дисертація Айвена Сазерленда: світлове перо, об’єкти, що можна копіювати й масштабувати. Прообраз сучасних графічних редакторів та CAD.</span></li>
+    <li><b>1965</b>Лабораторія в Юті <span>— Девід Еванс і Сазерленд збирають команду, з якої вийдуть засновники Pixar, Adobe та Silicon Graphics.</span></li>
+    <li><b>1967</b>Поверхні Кунса <span>— математичний опис гладких криволінійних поверхонь шматками (патчами). Пізніше саме патчі описали чайник Юти.</span></li>
+    <li><b>1971–73</b>Гуро та Фонг <span>— алгоритми плавного затінення: полігональна модель перестає виглядати «кутастою».</span></li>
+    <li><b>1974</b>Z-буфер і текстури <span>— Едвін Кетмелл розв’язує проблему видимості (що перекриває що) та вводить накладання зображень на поверхні. Обидва підходи працюють у кожній відеокарті.</span></li>
+    <li><b>1975</b>Чайник Юти <span>— Мартін Ньюелл вручну оцифровує чайник на міліметровому папері. Модель стає загальним тестом для алгоритмів.</span></li>
+    <li><b>1976–79</b>Кіно <span>— «Світ майбутнього» (Futureworld) уперше показує комп’ютерну графіку в повнометражному фільмі; Лукасфіл’м запрошує Кетмелла створити відділ CGI.</span></li>
+    <li><b>1995</b>«Історія іграшок» <span>— перший повнометражний фільм, створений повністю комп’ютером (Pixar, RenderMan).</span></li>
+    <li><b>1999</b>GeForce 256 <span>— NVIDIA називає її першим GPU: перетворення та освітлення вершин тепер виконує окремий чип.</span></li>
+    <li><b>2007</b>CUDA <span>— GPU стають універсальними паралельними обчислювачами; згодом саме вони прискорюють навчання нейромереж.</span></li>
+    <li><b>2020</b>NeRF <span>— нейронні поля яскравості відновлюють 3D-сцену за набором фотографій, поєднуючи графіку та машинне навчання.</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Чому це <span>важливо</span></h2>
+  <p class="lead">3D-графіка — не лише розваги: вона поставила задачі, що сформували цілі галузі інформатики.</p>
+  <div class="grid">
+    <div class="card"><em>МАТЕМАТИКА</em><h3>Геометрія й алгебра</h3><p>Матриці, кватерніони, проєктивні перетворення, сплайни та поверхні Безьє — основа будь-якого рушія, а також робототехніки й комп’ютерного зору.</p></div>
+    <div class="card"><em>СТРУКТУРИ ДАНИХ</em><h3>Прискорення пошуку</h3><p>Октодерева, BSP-дерева, ієрархії обмежувальних об’ємів (BVH) придумали для швидкого пошуку перетинів у сцені. Тепер їх застосовують у базах даних і фізичних симуляціях.</p></div>
+    <div class="card"><em>ЗАЛІЗО</em><h3>Паралельні обчислення</h3><p>Кожен піксель і вершина обчислюються незалежно, тому з’явилися тисячоядерні GPU. Сьогодні вони рушії наукових розрахунків і штучного інтелекту.</p></div>
+    <div class="card"><em>ІНТЕРФЕЙС</em><h3>Людина і комп’ютер</h3><p>Від вікон і курсора до VR-шоломів: графіка зробила комп’ютер зрозумілим для нефахівців.</p></div>
+    <div class="card"><em>НАУКА</em><h3>Візуалізація даних</h3><p>МРТ і КТ-реконструкції, моделі білків, кліматичні симуляції, астрофізика: складні дані стають видимими й придатними для аналізу.</p></div>
+    <div class="card"><em>ПРОМИСЛОВІСТЬ</em><h3>Проєктування й двійники</h3><p>CAD/CAM, архітектура, 3D-друк і цифрові двійники дозволяють випробувати виріб до його виготовлення.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Роль у <span>комп’ютерних науках</span></h2>
+  <p class="lead">Коротко: 3D-графіка була одночасно джерелом задач, рушієм заліза та мостом до інших галузей.</p>
+  <div class="card" style="font-size:16px">
+    <h3>1. Рушій розвитку апаратного забезпечення</h3>
+    <p style="font-size:16px">Графіка в реальному часі вимагає мільйонів однотипних обчислень на кожен кадр. Саме це призвело до появи графічних процесорів: спершу вони виконували фіксований набір операцій, потім стали програмованими (шейдери), а після CUDA — універсальними паралельними обчислювачами. Ринок ігор і візуалізації фінансував цей розвиток, а виграли від нього наука й штучний інтелект.</p>
+    <h3 style="margin-top:18px">2. Джерело алгоритмів і теорії</h3>
+    <p style="font-size:16px">Задачі видимості, освітлення й тіней змусили створити Z-буфер, трасування променів і просторові структури даних. У 1986 році Джим Каджія сформулював рівняння рендерингу, яке описує перенесення світла в сцені. Його розв’язують методами Монте-Карло (трасування шляхів), тому графіка стала прикладом застосування чисельної інтеграції та статистики в інформатиці.</p>
+    <h3 style="margin-top:18px">3. Взаємодія людини з комп’ютером</h3>
+    <p style="font-size:16px">Sketchpad показав, що з комп’ютером можна працювати безпосередньо з екрана, а не перфокартами. Звідси пішли графічні інтерфейси, CAD, а далі 3D-інтерфейси, VR та AR. Візуальне подання даних і дій стало нормою для програмного забезпечення.</p>
+    <h3 style="margin-top:18px">4. Міст до суміжних галузей</h3>
+    <p style="font-size:16px">Комп’ютерний зір розв’язує обернену задачу: за зображенням відновлює 3D-сцену. Робототехніка й автономні авто тестуються в віртуальних світах, а синтетичні 3D-дані використовують для навчання нейромереж. Графічні методи застосовують у медичній візуалізації, геоінформатиці, кліматичному моделюванні та інженерних розрахунках.</p>
+    <h3 style="margin-top:18px">5. Навчальна й дослідницька цінність</h3>
+    <p style="font-size:16px">Курс графіки поєднує лінійну алгебру, алгоритми, структури даних, архітектуру комп’ютера та програмування. Тому візуальні задачі (як-от обертання чайника на титулці цього сайту) часто використовують для навчання й тестування нових методів.</p>
+    <p style="font-size:16px;color:var(--ink);margin-top:14px"><b style="color:var(--ac)">Підсумок:</b> 3D-графіка перетворила комп’ютер із машини для обчислень на інструмент, що моделює, показує й допомагає розуміти світ, і водночас дала інформатиці потужне паралельне залізо та нові математичні методи.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Старі <span>моделі</span></h2>
+  <p class="lead">Перші 3D-об’єкти були набором полігонів, вручну виміряних на реальних предметах.</p>
+  <a class="card vl" href="https://youtu.be/fAhyBfLFyNA?si=nU557VPeRcWBZh_H" target="_blank" rel="noopener"><span class="pl">▶</span><span><b>Відео: джерело зображень руки й обличчя</b><br><small>youtu.be/fAhyBfLFyNA · YouTube</small></span></a>
+  <div class="grid">
+    <div class="card">
+      <svg viewBox="0 0 200 200" aria-label="Полігональна рука">
+        <g class="s f">
+          <polygon points="62,190 52,120 78,100 118,100 144,120 134,190"/>
+          <polygon points="52,120 38,92 30,70 44,66 60,88 70,106"/>
+          <polygon points="78,100 74,56 72,24 87,22 94,56 98,100"/>
+          <polygon points="98,100 98,52 100,16 115,16 118,52 118,100"/>
+          <polygon points="118,100 124,58 130,26 144,30 140,64 136,104"/>
+          <polygon points="136,104 148,74 158,48 170,56 160,86 144,120"/>
+        </g>
+        <g class="s"><path d="M62 190 78 100M62 190 118 100M62 190 134 190M134 190 118 100M134 190 144 120M52 120 118 100M78 100 94 56M98 52 98 100M115 16 100 16M87 22 94 56M118 52 100 16M140 64 124 58M148 74 136 104M60 88 38 92"/></g>
+      </svg>
+      <em>1972</em><h3>«Рука» Кетмелла та Парка</h3><p>Перший 3D-фільм: гіпсовий зліпок руки розмічено трикутниками й оцифровано. Внесено до Національного реєстру фільмів США.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 200 200" aria-label="Полігональне обличчя">
+        <g class="s f"><polygon points="100,16 150,40 160,100 140,150 100,184 60,150 40,100 50,40"/></g>
+        <g class="s"><path d="M100 16 100 184M50 40 100 70 150 40M40 100 100 70 160 100M40 100 70 120 100 100 130 120 160 100M70 120 60 150M130 120 140 150M70 120 100 160 130 120M60 150 100 160 140 150M100 100 100 160"/>
+        <polygon points="62,84 88,84 82,96 68,96"/><polygon points="112,84 138,84 132,96 118,96"/></g>
+      </svg>
+      <em>1974</em><h3>Полігональне обличчя</h3><p>Фред Парк змоделював і анімував обличчя з кількох сотень полігонів — початок комп’ютерної анімації персонажів.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 200 200" id="sph" aria-label="Плоске та гладке затінення"></svg>
+      <em>1971–1973</em><h3>Затінення Гуро і Фонга</h3><p>Плоске затінення дає кожній грані один колір, тому модель здається гранчастою. Метод Гуро (1971) рахує освітлення у вершинах і плавно розтягує колір по грані, а метод Фонга (1973) інтерполює нормалі та рахує світло для кожного пікселя, що дає м’які відблиски. Кнопка перемикає плоский і плавний вигляд (плавний тут імітовано щільною сіткою без ребер). Тягніть сферу, щоб покрутити.</p>
+    </div>
+  </div>
+</section>
+
+
+<section>
+  <h2>Короткий <span>глосарій</span></h2>
+  <p class="lead">Терміни, без яких важко читати про 3D-графіку.</p>
+  <div class="grid">
+    <div class="card"><em>ТОЧКА</em><h3>Вершина</h3><p>Точка в просторі з координатами (x, y, z). Може нести колір, нормаль і координати текстури.</p></div>
+    <div class="card"><em>ПОВЕРХНЯ</em><h3>Ребро та грань</h3><p>Ребро з’єднує дві вершини, а грань (найчастіше трикутник) замикає кілька ребер у шматок поверхні.</p></div>
+    <div class="card"><em>ФОРМА</em><h3>Меш</h3><p>Сукупність вершин, ребер і граней, що описує форму об’єкта. Саме її видно на чайнику та кораблику.</p></div>
+    <div class="card"><em>З’ЄДНАННЯ</em><h3>Топологія</h3><p>Спосіб з’єднання вершин у меші. Від неї залежить, як модель деформується й анімується.</p></div>
+    <div class="card"><em>ДЕТАЛІ</em><h3>Текстура</h3><p>Зображення, що накладається на поверхню меша, щоб передати колір і дрібні деталі без зайвих полігонів.</p></div>
+    <div class="card"><em>GPU</em><h3>Шейдер</h3><p>Програма для графічного процесора, що обчислює положення вершин або колір кожного пікселя.</p></div>
+    <div class="card"><em>ОСВІТЛЕННЯ</em><h3>Нормаль</h3><p>Вектор, перпендикулярний поверхні. За кутом між нормаллю та світлом розраховують яскравість.</p></div>
+    <div class="card"><em>РЕЗУЛЬТАТ</em><h3>Рендеринг</h3><p>Перетворення тривимірної сцени на двовимірне зображення з урахуванням камери, світла та матеріалів.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span>Висновки</span></h2>
+  <div class="card" style="font-size:16px">
+    <p style="font-size:16px"><b style="color:var(--ac)">1.</b> 3D-графіка виросла з потреби бачити й редагувати дані прямо на екрані та швидко стала окремою науковою галуззю.</p>
+    <p style="font-size:16px;margin-top:10px"><b style="color:var(--ac)">2.</b> Її задачі породили ключові алгоритми (Z-буфер, трасування променів, затінення) та апаратні рішення, передусім GPU.</p>
+    <p style="font-size:16px;margin-top:10px"><b style="color:var(--ac)">3.</b> Паралельна архітектура GPU сьогодні потрібна не лише для графіки, а й для наукових розрахунків та навчання нейромереж.</p>
+    <p style="font-size:16px;margin-top:10px"><b style="color:var(--ac)">4.</b> Тому розуміння основ 3D-графіки корисне будь-якому фахівцю з інформатики: від чайника Юти до сучасного нейронного рендерингу.</p>
+  </div>
+</section>
+
+<footer>Рефлексія: від чайника до нейромереж. · Тема сайту перемикається кнопкою зверху.</footer>
+
+<script>
+(function(){
+var R=document.documentElement,b=document.getElementById('th');
+try{var s=localStorage.getItem('th');if(s)R.dataset.theme=s}catch(e){}
+b.onclick=function(){var l=getComputedStyle(R).colorScheme==='light'?'dark':'light';R.dataset.theme=l;try{localStorage.setItem('th',l)}catch(e){}};
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('in')})},{threshold:.15});
+document.querySelectorAll('.card').forEach(function(c){io.observe(c)});
+
+/* сфера: плоске vs гладке */
+var sv=document.getElementById('sph'),h='';
+var P=function(cx,r,n,rot){var a=[];for(var i=0;i<n;i++){var t=i/n*6.283+rot;a.push((cx+r*Math.cos(t)).toFixed(1)+','+(100+r*Math.sin(t)).toFixed(1))}return a.join(' ')};
+[[48,10,60],[36,8,52],[24,6,44],[12,4,36]].forEach(function(r,i){});
+for(var i=0;i<4;i++){var rr=[60,46,32,18][i];h+='<polygon class="s" points="'+P(54+i*4,rr,8,.4)+'" style="fill:var(--ac);fill-opacity:'+(.12+i*.17)+'"/>'}
+h+='<path class="s" d="M54 40v120M10 100h88"/>';
+h+='<defs><radialGradient id="g" cx=".38" cy=".35"><stop offset="0" stop-color="var(--ac2)"/><stop offset="1" stop-color="var(--ac)" stop-opacity=".25"/></radialGradient></defs><circle cx="146" cy="100" r="46" fill="url(#g)" stroke="var(--ac)" stroke-width="1.2"/>';
+sv.innerHTML=h;
+
+/* ЧАЙНИК: процедурна сітка (поверхні обертання + труби) */
+var cv=document.getElementById('t'),x=cv.getContext('2d'),G=[];
+function rev(pr,n){var g=[];pr.forEach(function(p){var r=[];for(var j=0;j<n;j++){var a=j/n*6.2832;r.push([p[0]*Math.cos(a),p[1],p[0]*Math.sin(a)])}g.push(r)});return g}
+function tube(f,rf,m,n){var g=[];for(var i=0;i<=m;i++){var t=i/m,p=f(t),q=f(Math.min(1,t+.01)),o=f(Math.max(0,t-.01)),dx=q[0]-o[0],dy=q[1]-o[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,r=rf(t),row=[];for(var j=0;j<n;j++){var a=j/n*6.2832,c=Math.cos(a)*r,s=Math.sin(a)*r;row.push([p[0]+nx*c,p[1]+ny*c,s])}g.push(row)}return g}
+var body=[[0,0],[.55,0],[.95,.05],[1.12,.3],[1.22,.65],[1.2,1],[1.05,1.3],[.8,1.5],[.62,1.58],[.66,1.64],[.55,1.72],[.38,1.82],[.2,1.88],[.12,1.92],[.14,2.02],[.22,2.12],[.12,2.22],[0,2.26]];
+G.push(rev(body,28));
+G.push(tube(function(t){return[1.05+1.05*t,.35+1.05*Math.pow(t,1.7)]},function(t){return .3-.17*t},9,12));
+G.push(tube(function(t){var a=-1.25+2.5*t;return[-.95-.82*Math.cos(a),.85+.62*Math.sin(a)]},function(){return .13},14,8));
+var ry=0.6,rx=.28,auto=true,vt=true,dg=false,dr=null;
+var q=function(id,f){var e=document.getElementById(id);e.onclick=function(){f();e.classList.toggle('on')}};
+q('bv',function(){vt=!vt});q('bd',function(){dg=!dg});q('bs',function(){auto=!auto});
+cv.style.touchAction='none';
+cv.onpointerdown=function(e){dr=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=function(e){if(!dr)return;ry+=(e.clientX-dr[0])*.01;rx+=(e.clientY-dr[1])*.01;dr=[e.clientX,e.clientY]};
+cv.onpointerup=function(){dr=null};
+function fit(){var d=devicePixelRatio||1;cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d}
+fit();addEventListener('resize',fit);
+function frame(){
+ var W=cv.width,H=cv.height,u=H/4.6,cs=getComputedStyle(R),ac=cs.getPropertyValue('--ac').trim();
+ if(auto&&!dr){ry+=.008;rx+=.005}
+ x.clearRect(0,0,W,H);x.strokeStyle=ac;x.fillStyle=ac;x.lineWidth=Math.max(1,W/520);
+ var cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx);
+ function pj(p){var X=p[0]*cy-p[2]*sy,Z=p[0]*sy+p[2]*cy,Y=p[1]-1.15,Y2=Y*cx-Z*sx,Z2=Y*sx+Z*cx;var k=5/(5+Z2);return[W/2+X*k*u,H/2-Y2*k*u,Z2]}
+ var L=function(a,b){var al=.18+.7*(1-(a[2]+b[2]+4)/8);x.globalAlpha=Math.max(.08,Math.min(1,al));x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()};
+ G.forEach(function(g){
+  var P=g.map(function(r){return r.map(pj)});
+  for(var i=0;i<P.length;i++){var n=P[i].length;
+   for(var j=0;j<n;j++){var a=P[i][j],b=P[i][(j+1)%n];L(a,b);
+    if(i<P.length-1){L(a,P[i+1][j]);if(dg)L(a,P[i+1][(j+1)%n])}
+    if(vt){x.globalAlpha=.9;x.fillRect(a[0]-1.5,a[1]-1.5,3,3)}}}
+ });
+ x.globalAlpha=1;requestAnimationFrame(frame)}
+frame();
+})();
+</script>
+<script>
+(function(){
+var R=document.documentElement;
+function pp(s){return s.split(' ').map(function(q){var c=q.split(',');return[(c[0]-100)/60,(100-c[1])/60]})}
+function ext(P,t0,t1,m){var f=[],n=P.length,i,g=function(a,t){return m(a[0],a[1],t)};f.push(P.map(function(a){return g(a,t0)}));f.push(P.map(function(a){return g(a,t1)}));for(i=0;i<n;i++){var a=P[i],b=P[(i+1)%n];f.push([g(a,t0),g(b,t0),g(b,t1),g(a,t1)])}return f}
+function sph(n,m,a,b,c){var F=[],i,j;function P(i,j){var t=i/m*Math.PI,s=j/n*2*Math.PI;return[a*Math.sin(t)*Math.cos(s),b*Math.cos(t),c*Math.sin(t)*Math.sin(s)]}for(i=0;i<m;i++)for(j=0;j<n;j++){F.push(i==0?[P(0,j),P(1,j),P(1,j+1)]:i==m-1?[P(i,j),P(m,j),P(i,j+1)]:[P(i,j),P(i+1,j),P(i+1,j+1),P(i,j+1)])}return F}
+function V(cv,F,o){var x=cv.getContext('2d'),st={F:F,e:true,ry:o.ry||.6,rx:o.rx||.25,dr:null,cv:cv};
+function fit(){var d=devicePixelRatio||1;cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d}
+fit();addEventListener('resize',fit);cv.style.touchAction='none';
+cv.onpointerdown=function(e){st.dr=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=function(e){if(!st.dr)return;st.ry+=(e.clientX-st.dr[0])*.012;st.rx+=(e.clientY-st.dr[1])*.012;st.dr=[e.clientX,e.clientY]};
+cv.onpointerup=cv.onpointercancel=function(){st.dr=null};
+(function f(){requestAnimationFrame(f);var r=cv.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(!cv.width)fit();
+var W=cv.width,H=cv.height,cs=getComputedStyle(R),ac=cs.getPropertyValue('--ac').trim(),bg=cs.getPropertyValue('--bg').trim(),u=H*(o.s||.3),q=[];
+if(!st.dr)st.ry+=.012;
+var cy=Math.cos(st.ry),sy=Math.sin(st.ry),cx=Math.cos(st.rx),sx=Math.sin(st.rx);
+x.clearRect(0,0,W,H);x.lineJoin='round';x.lineWidth=Math.max(1,W/380);
+st.F.forEach(function(f){var z=0,p=f.map(function(a){var X=a[0]*cy-a[2]*sy,Z=a[0]*sy+a[2]*cy,Y=a[1]-(o.y||0),Y2=Y*cx-Z*sx,Z2=Y*sx+Z*cx,k=5/(5+Z2);z+=Z2;return[W/2+X*k*u,H/2-Y2*k*u,Z2,X,Y2]});
+var a=p[0],b=p[1],c=p[2],ux=b[3]-a[3],uy=b[4]-a[4],uz=b[2]-a[2],vx=c[3]-a[3],vy=c[4]-a[4],vz=c[2]-a[2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,l=Math.abs(nx*.4+ny*.6+nz*.7)/(Math.hypot(nx,ny,nz)||1);
+q.push([z/p.length,p,l])});
+q.sort(function(a,b){return b[0]-a[0]});
+q.forEach(function(s){var p=s[1];x.beginPath();p.forEach(function(a,i){i?x.lineTo(a[0],a[1]):x.moveTo(a[0],a[1])});x.closePath();x.globalAlpha=1;x.fillStyle=bg;x.fill();x.globalAlpha=.1+.65*s[2];x.fillStyle=ac;x.fill();x.strokeStyle=ac;if(st.e)x.globalAlpha=.9;x.stroke()});
+x.globalAlpha=1})();
+return st}
+
+var xy=function(a,b,t){return[a,b,t]},hand=[];
+[['62,190 52,120 78,100 118,100 144,120 134,190',.2],['52,120 38,92 30,70 44,66 60,88 70,106',.14],['78,100 74,56 72,24 87,22 94,56 98,100',.1],['98,100 98,52 100,16 115,16 118,52 118,100',.1],['118,100 124,58 130,26 144,30 140,64 136,104',.1],['136,104 148,74 158,48 170,56 160,86 144,120',.1]].forEach(function(h){hand=hand.concat(ext(pp(h[0]),-h[1],h[1],xy))});
+var face=sph(10,8,.75,1,.7),tip=[0,-.1,.95],nb=[[-.14,-.32,.62],[.14,-.32,.62],[.1,.1,.66],[-.1,.1,.66]];
+for(var k=0;k<4;k++)face.push([tip,nb[k],nb[(k+1)%4]]);
+face=face.concat(ext([[-.45,.22],[-.25,.22],[-.25,.32],[-.45,.32]],.56,.68,xy),ext([[.25,.22],[.45,.22],[.45,.32],[.25,.32]],.56,.68,xy));
+var bm3=function(a,b,t){return[a,t-.7,b]},boat=ext([[-1.3,-.55],[.5,-.6],[1.2,-.25],[1.5,0],[1.2,.25],[.5,.6],[-1.3,.55]],0,.45,bm3);
+boat=boat.concat(ext([[-.9,-.4],[-.1,-.4],[-.1,.4],[-.9,.4]],.45,1,bm3),ext([[-1,-.5],[0,-.5],[0,.5],[-1,.5]],1,1.1,bm3),ext([[1.0,-.2],[1.35,0],[1.0,.2]],.45,.65,bm3));
+var ch=[];for(k=0;k<10;k++)ch.push([-.55+.14*Math.cos(k*.6283),.14*Math.sin(k*.6283)]);
+boat=boat.concat(ext(ch,1.1,1.55,bm3));
+
+var old=document.querySelectorAll('.card > svg'),mk=function(i){var c=document.createElement('canvas');c.className='cvm';old[i].replaceWith(c);return c};
+
+var c3=mk(2),vs=V(c3,sph(8,6,1,1,1),{s:.36}),fl=true,sb=document.createElement('button');
+sb.textContent='Плоске ⇄ плавне';sb.style.marginBottom='8px';c3.insertAdjacentElement('afterend',sb);
+sb.onclick=function(){fl=!fl;vs.F=fl?sph(8,6,1,1,1):sph(30,22,1,1,1);vs.e=fl};
+c3.parentElement.classList.add('wide');c3.parentElement.parentElement.classList.add('g2');var osec=c3.closest('section');document.querySelector('.intro').after(osec);
+
+function hx(s){s=s.trim();return[parseInt(s.slice(1,3),16),parseInt(s.slice(3,5),16),parseInt(s.slice(5,7),16)]}
+function RS(cv,T,o){var W=cv.width=o.w,H=cv.height=o.h,x=cv.getContext('2d'),im=x.createImageData(W,H),U=new Uint32Array(im.data.buffer),zb=new Float32Array(W*H),st={ry:o.ry,rx:o.rx,dr:null};
+cv.style.touchAction='none';
+cv.onpointerdown=function(e){st.dr=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=function(e){if(!st.dr)return;st.ry+=(e.clientX-st.dr[0])*.012;st.rx+=(e.clientY-st.dr[1])*.012;st.dr=[e.clientX,e.clientY]};
+cv.onpointerup=cv.onpointercancel=function(){st.dr=null};
+(function f(){requestAnimationFrame(f);var r=cv.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+var cs=getComputedStyle(R),ac=hx(cs.getPropertyValue('--ac')),bg=hx(cs.getPropertyValue('--bg')),S=H*o.s;
+if(!st.dr)st.ry+=.01;
+var cy=Math.cos(st.ry),sy=Math.sin(st.ry),cx=Math.cos(st.rx),sx=Math.sin(st.rx),EC=4278190080|(ac[2]<<16)|(ac[1]<<8)|ac[0];
+U.fill(0);zb.fill(1e9);
+T.forEach(function(t){var v=t.p.map(function(a){var X=a[0]*cy-a[2]*sy,Z=a[0]*sy+a[2]*cy,Y=a[1]-o.y,Y2=Y*cx-Z*sx,Z2=Y*sx+Z*cx,k=5/(5+Z2);return[W/2+X*k*S,H/2-Y2*k*S,Z2+(t.b||0),X,Y2]});
+var a=v[0],b=v[1],c=v[2],ux=b[3]-a[3],uy=b[4]-a[4],uz=b[2]-a[2],vx=c[3]-a[3],vy=c[4]-a[4],vz=c[2]-a[2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,l=Math.abs(nx*.4+ny*.6+nz*.7)/(Math.hypot(nx,ny,nz)||1),tm=.14+.72*l;
+var fc=t.d?(4278190080|(6<<16)|(3<<8)|10):(4278190080|((bg[2]+(ac[2]-bg[2])*tm)<<16)|((bg[1]+(ac[1]-bg[1])*tm)<<8)|(bg[0]+(ac[0]-bg[0])*tm));
+var d=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(d)<1e-6)return;
+var h0=Math.abs(d)/(Math.hypot(b[0]-c[0],b[1]-c[1])||1),h1=Math.abs(d)/(Math.hypot(a[0]-c[0],a[1]-c[1])||1),h2=Math.abs(d)/(Math.hypot(a[0]-b[0],a[1]-b[1])||1);
+var x0=Math.max(0,Math.floor(Math.min(a[0],b[0],c[0]))),x1=Math.min(W-1,Math.ceil(Math.max(a[0],b[0],c[0]))),y0=Math.max(0,Math.floor(Math.min(a[1],b[1],c[1]))),y1=Math.min(H-1,Math.ceil(Math.max(a[1],b[1],c[1]))),px,py;
+for(py=y0;py<=y1;py++)for(px=x0;px<=x1;px++){var qx=px+.5,qy=py+.5,w0=((b[1]-c[1])*(qx-c[0])+(c[0]-b[0])*(qy-c[1]))/d,w1=((c[1]-a[1])*(qx-c[0])+(a[0]-c[0])*(qy-c[1]))/d,w2=1-w0-w1;
+if(w0<0||w1<0||w2<0)continue;var z=w0*a[2]+w1*b[2]+w2*c[2],i=py*W+px;if(z>=zb[i])continue;zb[i]=z;
+U[i]=Math.min(w0*h0,w1*h1,w2*h2)<.9?EC:fc}});
+x.putImageData(im,0,0)})();return st}
+
+/* Benchy: трикутна сітка + z-буфер */
+var BT=[],BL_=3,qd=function(a,b,c,d,f,bi){BT.push({p:[a,b,c],d:f,b:bi},{p:[a,c,d],d:f,b:bi})};
+function pr(s){return{w:.56*Math.pow(1-Math.pow(s,3.2),.55),yk:s<.55?0:.75*Math.pow((s-.55)/.45,1.7),yr:.62+(s>.4?.62*Math.pow((s-.4)/.6,2):0)}}
+function hl(s,u){var q=pr(s);return[(s-.5)*BL_,q.yk+(q.yr-q.yk)*Math.pow(Math.abs(u),2.2),q.w*u]}
+function dk(s,g){var q=pr(s);return[(s-.5)*BL_,.55,g*q.w*Math.pow(Math.min(1,Math.max(0,(.55-q.yk)/(q.yr-q.yk))),1/2.2)]}
+function bxx(x0,x1,y0,y1,z0,z1){var P=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]];[[0,1,2,3],[4,5,6,7],[0,1,5,4],[3,2,6,7],[0,3,7,4],[1,2,6,5]].forEach(function(f){qd(P[f[0]],P[f[1]],P[f[2]],P[f[3]])})}
+(function(){var N=16,M=12,i,j,u0,u1;
+for(i=0;i<N;i++)for(j=0;j<M;j++){u0=-1+2*j/M;u1=-1+2*(j+1)/M;qd(hl(i/N,u0),hl((i+1)/N,u0),hl((i+1)/N,u1),hl(i/N,u1))}
+for(j=0;j<M;j++)BT.push({p:[hl(0,-1),hl(0,-1+2*j/M),hl(0,-1+2*(j+1)/M)]});
+for(i=0;i<10;i++)qd(dk(i*.09,-1),dk(i*.09,1),dk((i+1)*.09,1),dk((i+1)*.09,-1));
+bxx(-.66,.36,.55,1.4,-.37,.37);bxx(-.74,.44,1.4,1.5,-.46,.46);bxx(-1.35,-1.1,.55,.95,-.2,.2);
+for(i=0;i<10;i++){var a0=i*.6283,a1=(i+1)*.6283,p0=[-.55+.14*Math.cos(a0),0,.14*Math.sin(a0)],p1=[-.55+.14*Math.cos(a1),0,.14*Math.sin(a1)];
+qd([p0[0],1.5,p0[2]],[p1[0],1.5,p1[2]],[p1[0],2.05,p1[2]],[p0[0],2.05,p0[2]]);BT.push({p:[[-.55,2.05,0],[p0[0],2.05,p0[2]],[p1[0],2.05,p1[2]]]})}
+qd([.372,.85,-.2],[.372,.85,.2],[.372,1.2,.2],[.372,1.2,-.2],1,-.03);
+[-.372,.372].forEach(function(z){qd([-.5,.8,z],[-.15,.8,z],[-.15,1.22,z],[-.5,1.22,z],1,-.03)})})();
+RS(document.getElementById('bt'),BT,{w:400,h:320,s:.3,ry:.7,rx:.25,y:1});
+
+var ILL=[
+`<rect class='s f' x='40' y='14' width='120' height='84' rx='6'/><path class='s' d='M58 76 84 40 110 64 140 30'/><path class='s' d='M170 108 134 62'/><circle class='s f' cx='134' cy='62' r='4'/>`,
+`<path class='s f' d='M100 14 160 44 100 74 40 44Z'/><path class='s f' d='M40 44 100 74 100 108 40 78Z' style='fill-opacity:.3'/><path class='s f' d='M160 44 100 74 100 108 160 78Z' style='fill-opacity:.5'/>`,
+`<ellipse class='s f' cx='100' cy='70' rx='44' ry='30'/><ellipse class='s' cx='100' cy='70' rx='44' ry='10'/><ellipse class='s' cx='100' cy='70' rx='22' ry='30'/><path class='s f' d='M78 44Q100 22 122 44Z'/><circle class='s' cx='100' cy='24' r='4'/><path class='s' d='M142 60C165 54 170 38 178 32M142 76C158 72 166 60 172 50M58 56C26 44 26 96 60 86'/>`,
+`<circle class='s' cx='22' cy='60' r='5'/><rect class='s' x='62' y='28' width='10' height='64'/><path class='s' d='M22 60 67 36 150 28M22 60 67 60 128 60M22 60 67 84 150 92'/><circle class='s f' cx='150' cy='60' r='30'/>`,
+`<rect class='s f' x='50' y='22' width='100' height='76' rx='6'/><path class='s' d='M62 34h22v22H62zM90 34h22v22H90zM118 34h22v22h-22zM62 64h22v22H62zM90 64h22v22H90zM118 64h22v22h-22zM70 22v-12M100 22v-12M130 22v-12M70 98v12M100 98v12M130 98v12'/>`,
+`<path class='s f' d='M30 38Q100 18 170 38V80Q170 98 150 98H122L110 82H90L78 98H50Q30 98 30 80Z'/><circle class='s' cx='66' cy='64' r='15'/><circle class='s' cx='134' cy='64' r='15'/><path class='s' d='M20 60h10M170 60h10'/>`];
+var TX=[['Sketchpad (1963)','Sketchpad створив Айвен Сазерленд у MIT як дисертаційну роботу. Користувач малював світловим пером прямо на екрані, а програма зберігала фігури як об’єкти з заданими зв’язками, наприклад паралельністю ліній. Це перша наочна демонстрація інтерактивної графіки та об’єктного підходу.'],
+['Школа Юти','У 1960–70-х університет Юти став центром досліджень графіки. Тут з’явилися затінення Гуро й Фонга, Z-буфер та накладання текстур, а випускники згодом долучилися до створення Pixar, Adobe та Silicon Graphics.'],
+['Чайник Юти','У 1975 році Мартін Ньюелл змоделював справжній чайник бікубічними патчами Безьє. Форма поєднує випуклі, ввігнуті та сідлові ділянки, тому стала універсальним тестом для рендерингу й «Hello World» 3D-графіки.'],
+['Алгоритми рендерингу','Растеризація перетворює трикутники на пікселі й лежить в основі ігрової графіки. Трасування променів веде промінь від камери крізь піксель до об’єктів сцени та дає реалістичні тіні й відбиття, але коштує більше обчислень. Z-буфер визначає, який об’єкт ближчий до глядача.'],
+['GPU та шейдери','У 1990-х графічні прискорювачі зняли частину навантаження з процесора. GeForce 256 (1999) об’єднав обробку геометрії й освітлення в одному чипі, програмовані шейдери дозволили писати власні ефекти, а CUDA (2007) відкрила GPU для наукових та нейромережевих обчислень.'],
+['Сучасність','Ігрові рушії, VR/AR, цифрові двійники та медична візуалізація працюють на 3D-графіці. Нові методи, як-от NeRF і 3D Gaussian Splatting, відновлюють сцени за фотографіями за допомогою нейромереж і стирають межу між графікою та ШІ.']];
+document.querySelectorAll('#kt .card').forEach(function(c,i){c.insertAdjacentHTML('afterbegin',`<svg class='ill' viewBox='0 0 200 120'>${ILL[i]}</svg>`)});
+var rw=document.getElementById('rows');
+TX.forEach(function(t,i){rw.insertAdjacentHTML('beforeend',`<div class='card row'><svg class='ill' viewBox='0 0 200 120'>${ILL[i]}</svg><div><h3>${t[0]}</h3><p>${t[1].split('. ')[0]+'.'}</p></div></div>`)});
+
+var io=new IntersectionObserver(function(e){e.forEach(function(y){if(y.isIntersecting){var t=y.target;t.classList.add('in');setTimeout(function(){t.style.transitionDelay=''},1300)}})},{threshold:.1});
+document.querySelectorAll('.card,section h2,.lead,.tl li').forEach(function(c,i){if(!c.classList.contains('card'))c.classList.add('rv');c.style.transitionDelay=(i%3)*90+'ms';io.observe(c)});
+
+var bc=document.getElementById('bgm'),bx=bc.getContext('2d'),mx=-999,my=-999,T=0,D=1;
+addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY});
+function bf(){D=Math.min(devicePixelRatio||1,1.5);bc.width=innerWidth*D;bc.height=innerHeight*D}
+bf();addEventListener('resize',bf);
+var BL=document.querySelectorAll('.card,.tl li,h1,h2,.lead,.sub,.au,.ctl,#t,.hl,footer,.cvm');
+function bm(){requestAnimationFrame(bm);var w=innerWidth,h=innerHeight,S=72,cols=Math.ceil(w/S)+2,rows=Math.ceil(h/S)+2,ac=getComputedStyle(R).getPropertyValue('--ac').trim(),c,r,i,P=[];
+T+=.012;bx.setTransform(D,0,0,D,0,0);bx.clearRect(0,0,w,h);
+for(r=0;r<rows;r++){P[r]=[];for(c=0;c<cols;c++)P[r][c]=[(c-1)*S+Math.sin(T+r*.8+c*.35)*16,(r-1)*S+Math.cos(T*.9+c*.7+r*.4)*16]}
+bx.strokeStyle=ac;bx.fillStyle=ac;
+function hv(a,b){return Math.max(0,1-Math.hypot((a[0]+b[0])/2-mx,(a[1]+b[1])/2-my)/170)}
+function ln(a,b){var k=hv(a,b);bx.globalAlpha=.16+.84*k;bx.lineWidth=1+2*k;bx.beginPath();bx.moveTo(a[0],a[1]);bx.lineTo(b[0],b[1]);bx.stroke()}
+for(r=0;r<rows-1;r++)for(c=0;c<cols-1;c++){var a=P[r][c],b=P[r][c+1],d=P[r+1][c],e=P[r+1][c+1],k=hv(a,e);
+if(k>0){bx.globalAlpha=.22*k;bx.beginPath();bx.moveTo(a[0],a[1]);bx.lineTo(b[0],b[1]);bx.lineTo(e[0],e[1]);bx.lineTo(d[0],d[1]);bx.fill()}
+ln(a,b);ln(a,d);ln(b,d)}
+bx.globalAlpha=1;bx.globalCompositeOperation='destination-out';bx.fillStyle='#000';
+for(i=0;i<BL.length;i++){var q=BL[i].getBoundingClientRect();if(q.bottom>0&&q.top<h)bx.fillRect(q.left-8,q.top-6,q.width+16,q.height+12)}
+bx.globalCompositeOperation='source-over'}
+bm();
+})();
+</script>
+</body>
+</html>
