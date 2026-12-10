@@ -67,6 +67,7 @@ canvas#t{width:100%;height:auto;aspect-ratio:1;max-height:86vh;cursor:grab}
 .wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(220px,1fr) 1.3fr;gap:6px 24px;align-items:center}
 .wide canvas{grid-row:1/6;height:300px}.wide button{justify-self:start}.wide p{font-size:15px}
 @media(max-width:820px){.g2{grid-template-columns:1fr}.wide{grid-template-columns:1fr}.wide canvas{grid-row:auto}}
+.src{margin:0;padding-left:24px}.src li{margin:0 0 12px;font-size:15px;overflow-wrap:anywhere}.src small{display:block;color:var(--mut)}
 a{color:var(--ac)}footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 16px 50px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
 </style>
@@ -215,6 +216,29 @@ a{color:var(--ac)}footer{text-align:center;color:var(--mut);font-size:13px;paddi
     <p style="font-size:16px;margin-top:10px"><b style="color:var(--ac)">2.</b> Її задачі породили ключові алгоритми (Z-буфер, трасування променів, затінення) та апаратні рішення, передусім GPU.</p>
     <p style="font-size:16px;margin-top:10px"><b style="color:var(--ac)">3.</b> Паралельна архітектура GPU сьогодні потрібна не лише для графіки, а й для наукових розрахунків та навчання нейромереж.</p>
     <p style="font-size:16px;margin-top:10px"><b style="color:var(--ac)">4.</b> Тому розуміння основ 3D-графіки корисне будь-якому фахівцю з інформатики: від чайника Юти до сучасного нейронного рендерингу.</p>
+  </div>
+</section>
+
+<section>
+  <h2><span>Джерела</span></h2>
+  <p class="lead">Дата звернення до посилань: 10.12.2026.</p>
+  <div class="card">
+    <ol class="src">
+      <li><a href="https://www.cs.utah.edu/history/" target="_blank" rel="noopener">University of Utah School of Computing. History</a><small>Sketchpad, затінення Гуро й Фонга, внесок випускників школи Юти.</small></li>
+      <li><a href="https://attheu.utah.edu/facultystaff/utahs-graphics-pioneers/" target="_blank" rel="noopener">@TheU. Utah’s graphics pioneers</a><small>Піонери комп’ютерної графіки в університеті Юти.</small></li>
+      <li><a href="https://spectrum.ieee.org/amp/history-of-computer-graphics-industry-2661170728" target="_blank" rel="noopener">IEEE Spectrum. How the Computer Graphics Industry Got Started at the University of Utah</a><small>Гуро (1971), Фонг (1973), текстури Кетмелла (1974), компанії, засновані випускниками.</small></li>
+      <li><a href="https://ohiostate.pressbooks.pub/graphicshistory/?p=116" target="_blank" rel="noopener">Ohio State University. A Critical History of Computer Graphics and Animation</a><small>Школа Юти, «Рука» Кетмелла й Парка, Z-буфер, тестові моделі.</small></li>
+      <li><a href="https://en.wikipedia.org/wiki/A_Computer_Animated_Hand" target="_blank" rel="noopener">Wikipedia. A Computer Animated Hand</a><small>Фільм 1972 року Едвіна Кетмелла.</small></li>
+      <li><a href="https://www.computerhistory.org/revolution/story/206" target="_blank" rel="noopener">Computer History Museum. The Utah Teapot</a><small>Історія чайника Юти.</small></li>
+      <li><a href="https://en.wikipedia.org/wiki/Utah_teapot" target="_blank" rel="noopener">Wikipedia. Utah teapot</a><small>Чайник Ньюелла як стандартна тестова модель.</small></li>
+      <li><a href="https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-574.pdf" target="_blank" rel="noopener">Sutherland I. Sketchpad: A Man-Machine Graphical Communication System (1963)</a><small>Дисертація Сазерленда, перевидана Кембриджським університетом.</small></li>
+      <li><a href="https://en.wikipedia.org/wiki/Rendering_equation" target="_blank" rel="noopener">Wikipedia. Rendering equation</a><small>Рівняння рендерингу Каджії (1986).</small></li>
+      <li><a href="https://www.computer.org/publications/tech-news/chasing-pixels/nvidias-geforce-256" target="_blank" rel="noopener">IEEE Computer Society. Famous Graphics Chips: Nvidia’s GeForce 256</a><small>GeForce 256 і термін GPU (1999).</small></li>
+      <li><a href="https://en.wikipedia.org/wiki/CUDA" target="_blank" rel="noopener">Wikipedia. CUDA</a><small>Обчислення загального призначення на GPU.</small></li>
+      <li><a href="https://arxiv.org/abs/2003.08934" target="_blank" rel="noopener">Mildenhall B. et al. NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis (2020)</a><small>Нейронний рендеринг.</small></li>
+      <li><a href="https://www.3dbenchy.com/?p=1520" target="_blank" rel="noopener">3DBenchy. #3DBenchy – A Small Giant in the World of 3D Printing</a><small>Кораблик Benchy від Creative Tools, випущений у квітні 2015 року.</small></li>
+    </ol>
+    <p style="font-size:13.5px;margin-top:10px">Примітка: у джерелах метод Фонга датують по-різному: 1973 рік (дисертація) або 1974–1975 роки (публікація).</p>
   </div>
 </section>
 
